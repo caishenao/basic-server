@@ -1,0 +1,41 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: basic-server
+  
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/basic_db}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+
+# Mybatis-Plus Configuration
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+  mapper-locations: classpath:mapper/*.xml
+
+# Casdoor Configuration
+casdoor:
+  endpoint: ${CASDOOR_ENDPOINT:https://door.casdoor.com}
+  client-id: ${CASDOOR_CLIENT_ID:}
+  client-secret: ${CASDOOR_CLIENT_SECRET:}
+  certificate: ${CASDOOR_CERT:}
+  organization-name: ${CASDOOR_ORG:casbin}
+  application-name: ${CASDOOR_APP:app-vue-python-example}
+
+logging:
+  level:
+    com.basic.server: debug
